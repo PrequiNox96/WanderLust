@@ -1,0 +1,79 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<body>
+    <h3>Edit your Listing: </h3>
+    <form method="POST" action="/listings/<%= listing.id%>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-8 offset-2">
+                <div class=" mb-3">
+                    <label 
+                    for="title" 
+                    class="from-label">Title</label>
+                    <textarea  
+                    name="listing[title]" 
+                    type="text" 
+                    class="form-control"
+                    required><%= listing.title %></textarea>
+                    <div class="valid-feedback">Title Looks Very Catchy</div>
+                    <div class="invalid-feedback">Please Enter a Title</div>
+                </div>
+
+                <div class="mb-3">
+                    <label 
+                    for="description" 
+                    class="from-label">Description</label>
+                    <textarea  
+                    name="listing[description]" 
+                    type="text" 
+                    class="form-control"
+                    required><%= listing.description %></textarea>
+                    <div class="invalid-feedback">Please Enter a Description</div>
+                </div>
+                  <div class=" mb-3">
+                    <p>Original Image</p>
+                   <img src="<%= originalIamgeUrl %>">
+                </div>
+
+                <div class=" mb-3">
+                    <label for="image" class="form-label"> Upload New Image</label>
+                    <input  
+                    name="listing[image]" 
+                    type="file" 
+                    class="form-control"
+                    >
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 mb-3">
+                        <label for="price" class="from-label"></label>
+                        <input 
+                        value="<%= listing.price %>" 
+                        name="listing[price]" 
+                        class="form-control"
+                        required>
+                        <div class="invalid-feedback">Price is really important!</div>
+                    </div>
+                    <div class="col-sm-8 mb-3">
+                        <label for="location" class="form-label"></label>
+                        <input  
+                        value="<%= listing.location %>" 
+                        name="listing[location]" 
+                        type="text" 
+                        class="form-control"
+                        required>
+                        <div class="invalid-feedback">Location is Even more important!</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="country" class="form-label"></label>
+                    <input  
+                    value="<%= listing.country%>" 
+                    name="listing[country]" 
+                    type="text" 
+                    class="form-control"
+                    required>
+                    <div class="invalid-feedback">Country is Most Important!!</div>
+                </div>
+                <button class="mb-3 btn btn-dark edit-btn">Confirm</button>
+            </div>   
+        </div>
+       
+    </form> 
