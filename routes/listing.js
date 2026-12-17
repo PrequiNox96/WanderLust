@@ -30,8 +30,8 @@ router
     .put(
         isLoggedIn, 
         isOwner,
+        upload.single('listing[image]'),
         validateListing,
-        upload.single('listing[image]'), 
         wrapAsync(listingControllers.updateListing)
     )
     .delete( 

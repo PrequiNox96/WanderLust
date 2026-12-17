@@ -11,7 +11,7 @@
     <h3 class="col-8 offset-2"><%=listing.title%></h3>
     <div class="col-8 offset-2">
         <div class="card listing-card">
-            <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image">
+            <img src="<%= getListingImage(listing).url %>" class="card-img-top" alt="listing_image">
             <div class="card-body">
                 <p class="card-text"></p>
                 <p class="card-text">Owned by <i> <b><%=  listing.owner.username %></b></i></p>

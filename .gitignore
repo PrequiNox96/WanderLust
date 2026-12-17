@@ -9,3 +9,14 @@ node_modules/
 
 # macOS system files
 .DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor settings and temporary files
+.vscode/
+*.swp
+*.swo
+*.tmp
+*~

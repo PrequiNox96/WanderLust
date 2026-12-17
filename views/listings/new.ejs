@@ -1,10 +1,8 @@
 <% layout("/layouts/boilerplate.ejs") %>
-<body>
-    <h3>Create a Listing</h3>
     <form action="/listings" method="POST" novalidate class="needs-validation" enctype="multipart/form-data">
-
         <div class="row">
             <div class="col-8 offset-2">
+                <h3>Create a Listing</h3>
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
                     <input 
@@ -68,7 +66,6 @@
                     </div>   
                 <button class=" btn btn-dark add-btn">Add</button>
             </div>
-                
-            </form>
-        </div>
-        </body>
+        </div>   
+    </form>
+        

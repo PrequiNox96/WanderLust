@@ -1,9 +1,9 @@
 <% layout("/layouts/boilerplate.ejs") %>
-<body>
-    <h3>Edit your Listing: </h3>
+
     <form method="POST" action="/listings/<%= listing.id%>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
         <div class="row">
             <div class="col-8 offset-2">
+                <h3>Edit your Listing: </h3>
                 <div class=" mb-3">
                     <label 
                     for="title" 
@@ -30,7 +30,8 @@
                 </div>
                   <div class=" mb-3">
                     <p>Original Image</p>
-                   <img src="<%= originalIamgeUrl %>">
+                    <% const previewImageUrl = (typeof originalIamgeUrl === "string" && originalIamgeUrl.trim().length > 0) ? originalIamgeUrl.trim() : getListingImage(listing).url; %>
+                    <img src="<%= previewImageUrl %>" alt="Current image for <%= listing.title %>">
                 </div>
 
                 <div class=" mb-3">
