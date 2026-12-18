@@ -15,6 +15,12 @@ in MongoDB Atlas via Mongoose, uploaded listing images are stored in
 Cloudinary, and property locations are geocoded and displayed using
 Geoapify.
 
+### Session Management
+
+User sessions are managed using `express-session` with `connect-mongo` as the persistent session store. Session data is stored in a separate MongoDB Atlas collection named `sessions`, rather than the default in-memory store.
+
+Sessions have a configured lifetime of 14 days, allowing users to remain logged in across server restarts, provided their session remains valid.
+
 In local development, configuration is loaded from a `.env` file via
 `dotenv`. In production (`NODE_ENV=production`), `dotenv` is skipped and
 the application reads configuration directly from the hosting platform’s
@@ -49,7 +55,7 @@ environment variables.
 | **Backend**              | Node.js (`v24.x`), Express `5.x` (CommonJS)                                                   |
 | **Frontend / Views**     | EJS, `ejs-mate`, HTML, CSS, vanilla JavaScript (`public/`)                                    |
 | **Database**             | MongoDB Atlas, Mongoose `9.x`                                                                 |
-| **Auth & Sessions**      | Passport.js (`passport-local`, `passport-local-mongoose`), `express-session`, `connect-flash` |
+| **Auth & Sessions**      | Passport.js (`passport-local`, `passport-local-mongoose`), `express-session`, `connect-mongo`, `connect-flash` |
 | **Validation & Uploads** | Joi, Multer, `multer-storage-cloudinary`                                                      |
 | **External Services**    | Cloudinary (image storage), Geoapify (geocoding & maps)                                       |
 | **Tooling**              | `dotenv`, `nodemon`, `method-override`                                                        |
@@ -184,27 +190,15 @@ forms, and signup/login pages.
 
 ## Known Follow-up Work
 
-The application has been tested locally, but it has **not yet been
-deployed**. The following items remain to be reviewed or completed:
+The application has been tested locally, but it has **not yet been deployed**. The following items remain to be reviewed or completed:
 
-- Move `nodemon` from `dependencies` to `devDependencies` and review the
-  `main` field, which currently points to `index.js` while the app is
-  started through `app.js`.
-- Replace `express-session`’s default in-memory store with a persistent
-  production session store and configure secure cookie settings.
-- Correct the `process.env.ATLAS_URl` casing in `init/index.js` if that
-  seed script is still intended to be used.
-- Consider environment-specific Cloudinary upload folders instead of the
-  current `WanderLust_DEV` folder.
-- Decide whether `/` should redirect to `/listings`; it currently
-  returns a plain-text placeholder.
+- Move `nodemon` from `dependencies` to `devDependencies` and review the `main` field, which currently points to `index.js` while the app is started through `app.js`.
+- Configure secure cookie settings (`httpOnly`, `secure`, and `sameSite`) before public deployment.
+- Correct the `process.env.ATLAS_URl` casing in `init/index.js` if that seed script is still intended to be used.
+- Consider environment-specific Cloudinary upload folders instead of the current `WanderLust_DEV` folder.
+- Decide whether `/` should redirect to `/listings`; it currently returns a plain-text placeholder.
 - Add log and temporary-file patterns to `.gitignore` where appropriate.
-- Add an automated test suite; the current `npm test` script is only a
-  placeholder.
-- Complete a direct backend test proving that a user cannot delete
-  another user’s review.
-- Review error handling for failed or empty Geoapify geocoding responses
-  and Cloudinary upload failures.
-- Configure the hosting platform, production environment variables,
-  Atlas network access, and production service restrictions before
-  deployment.
+- Add an automated test suite; the current `npm test` script is only a placeholder.
+- Complete a direct backend test proving that a user cannot delete another user's review.
+- Review error handling for failed or empty Geoapify geocoding responses and Cloudinary upload failures.
+- Configure the hosting platform, production environment variables, Atlas network access, and production service restrictions before deployment.
