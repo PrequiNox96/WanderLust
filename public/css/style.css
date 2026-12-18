@@ -23,9 +23,25 @@ body {
 
 .navbar {
     background-color: white;
-    height: 5rem;
+    min-height: 5rem;
     margin-bottom: 2rem;
+}
 
+@media (max-width: 767.98px) {
+    .navbar {
+        height: auto;
+    }
+
+    .navbar-collapse {
+        background-color: white;
+        padding: 0.75rem 1rem 1rem;
+        margin-top: 0.5rem;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 0.5rem 0;
+    }
 }
 
 .filters {
@@ -189,6 +205,9 @@ body {
 
 .btns{
     display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
 }
 
 

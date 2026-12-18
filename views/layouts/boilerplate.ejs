@@ -25,7 +25,8 @@
 <script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script>
 </head>
 <body>
-    <%- include("../includes/navbar.ejs") %>
+    <% const showSearchBar = (locals.showSearch !== undefined) ? locals.showSearch : ((typeof showSearch !== "undefined") ? showSearch : true); %>
+    <%- include("../includes/navbar.ejs", { showSearch: showSearchBar }) %>
     <div class="container">
         <%- include("../includes/flash.ejs") %>
         <%- body %>
