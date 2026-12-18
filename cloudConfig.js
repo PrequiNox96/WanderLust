@@ -12,7 +12,7 @@ cloudinary.config({
 const storage = new CloudinaryStorage({
   cloudinary: { v2 :cloudinary},
   params: {
-    folder: 'WanderLust_DEV',
+    folder: 'WanderLust_Prod',
     allowedFormats: ["png","jpg","jpeg"],
     },
 });
