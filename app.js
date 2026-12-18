@@ -38,6 +38,7 @@ const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const { getListingImage } = require("./utils/listingImage.js");
 const session = require("express-session");
+const { MongoStore } = require("connect-mongo");
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
@@ -55,10 +56,20 @@ app.use(methodOverride("_method"));
 app.engine('ejs', ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+const store = MongoStore.create({
+    mongoUrl: process.env.ATLAS_URL,
+    collectionName: "sessions",
+    ttl: 14 * 24 * 60 * 60
+});
+
 const sessionOptions = {
+    store,
     secret: process.env.SECRET,
     resave: false,
-    saveUninitialized: true
+    saveUninitialized: true,
+    cookie: {
+        maxAge: 14 * 24 * 60 * 60 * 1000
+    }
 };
 
 app.use(session(sessionOptions));
